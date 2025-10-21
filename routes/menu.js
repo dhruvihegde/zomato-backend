@@ -1,25 +1,18 @@
 const express = require('express');
 const router = express.Router();
-const menuController = require('../controllers/menuController');
+const Dish = require('../models/Dish'); // path must be correct
 
-// @route   GET /api/menu
-// @desc    Get all dishes
-// @access  Public
-router.get('/', menuController.getAllDishes);
-
-// @route   GET /api/menu/category/:category
-// @desc    Get dishes by category
-// @access  Public
-router.get('/category/:category', menuController.getDishesByCategory);
-
-// @route   GET /api/menu/:id
-// @desc    Get dish by ID
-// @access  Public
-router.get('/:id', menuController.getDishById);
-
-// @route   POST /api/menu
-// @desc    Create dish (for seeding)
-// @access  Public (should be admin only in production)
-router.post('/', menuController.createDish);
+// GET all dishes
+router.get('/', async (req, res) => {
+  try {
+    const dishes = await Dish.find();
+    console.log('Fetched dishes:', dishes); // debug line
+    res.json(dishes);
+  } catch (err) {
+    console.error('Error fetching dishes:', err);
+    res.status(500).json({ error: 'Failed to fetch dishes' });
+  }
+});
 
 module.exports = router;
+
